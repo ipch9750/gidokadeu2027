@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="2027 기도카드 특징과 사용법 안내" />
+    <link rel="icon" href="data:," />
+    <title>2027 기도카드 사용법</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Noto+Serif+KR:wght@600;700;900&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f6f3;
+        --surface: #ffffff;
+        --surface-2: #eef2ec;
+        --ink: #1c2a22;
+        --muted: #5a6b60;
+        --line: #d9e2d9;
+        --accent: #1f5c3d;
+        --accent-ink: #ffffff;
+        --accent-soft: #e3efe6;
+        --gold: #a97c2f;
+        --code-bg: #1c2a22;
+        --code-ink: #eaf2ec;
+        --shadow: 0 10px 30px rgba(28, 42, 34, 0.08);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #101613;
+          --surface: #1a211c;
+          --surface-2: #222b24;
+          --ink: #eef3ee;
+          --muted: #a9b8ad;
+          --line: #2e3a30;
+          --accent: #7fc79b;
+          --accent-ink: #0f1f16;
+          --accent-soft: #22382a;
+          --gold: #d9b26a;
+          --code-bg: #0b100d;
+          --code-ink: #eaf2ec;
+          --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+        }
+      }
+      * { box-sizing: border-box; }
+      html { -webkit-text-size-adjust: 100%; }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Malgun Gothic", sans-serif;
+        font-size: 17px;
+        line-height: 1.75;
+        word-break: keep-all;
+        overflow-wrap: break-word;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 28px 20px 56px;
+      }
+      @media (min-width: 720px) {
+        .wrap { padding: 48px 32px 72px; }
+        body { font-size: 18px; }
+      }
+
+      /* ── Hero ── */
+      .hero { text-align: center; padding: 12px 0 8px; }
+      .hero .mark {
+        width: 52px; height: 52px; margin: 0 auto 16px;
+        display: grid; place-items: center;
+        border-radius: 16px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+      .hero .mark svg { width: 28px; height: 28px; }
+      h1 {
+        font-family: "Noto Serif KR", serif;
+        font-size: clamp(30px, 7.5vw, 42px);
+        font-weight: 900;
+        line-height: 1.3;
+        margin: 0 0 6px;
+        letter-spacing: -0.01em;
+      }
+      .hero .sub {
+        font-family: "Noto Serif KR", serif;
+        font-size: clamp(17px, 4.5vw, 20px);
+        font-weight: 600;
+        color: var(--gold);
+        margin: 0 0 18px;
+      }
+      .hero p.lead {
+        margin: 0 auto;
+        max-width: 34em;
+        color: var(--muted);
+        text-align: left;
+      }
+      @media (min-width: 560px) { .hero p.lead { text-align: center; } }
+
+      .cta {
+        display: flex; align-items: center; justify-content: center; gap: 10px;
+        margin: 26px 0 8px;
+        min-height: 64px;
+        padding: 16px 24px;
+        border-radius: 16px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 20px; font-weight: 900;
+        text-decoration: none;
+        box-shadow: var(--shadow);
+      }
+      .cta:active { transform: translateY(1px); }
+      .cta svg { width: 22px; height: 22px; flex: none; }
+      .cta-note {
+        text-align: center;
+        font-size: 14px;
+        color: var(--muted);
+        margin: 0 0 6px;
+      }
+
+      /* ── Sections ── */
+      section { margin-top: 40px; }
+      h2 {
+        font-family: "Noto Serif KR", serif;
+        font-size: 24px; font-weight: 900;
+        margin: 0 0 6px;
+        padding-bottom: 10px;
+        border-bottom: 2px solid var(--accent);
+        display: flex; align-items: baseline; gap: 10px;
+      }
+      h2 .no {
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 14px; font-weight: 900;
+        color: var(--accent);
+        letter-spacing: 0.06em;
+      }
+      h3 {
+        font-size: 19px; font-weight: 900;
+        margin: 28px 0 8px;
+        display: flex; align-items: center; gap: 10px;
+      }
+      h3 .step-no {
+        flex: none;
+        width: 30px; height: 30px;
+        display: grid; place-items: center;
+        border-radius: 50%;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 15px; font-weight: 900;
+      }
+      p { margin: 0 0 12px; }
+
+      ul.features {
+        list-style: none;
+        margin: 16px 0 0; padding: 0;
+        display: grid; gap: 10px;
+      }
+      @media (min-width: 640px) {
+        ul.features { grid-template-columns: 1fr 1fr; }
+      }
+      ul.features li {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 14px 16px 14px 42px;
+        position: relative;
+        font-size: 16px;
+        line-height: 1.65;
+      }
+      ul.features li::before {
+        content: "";
+        position: absolute; left: 16px; top: 22px;
+        width: 14px; height: 8px;
+        border-left: 3px solid var(--accent);
+        border-bottom: 3px solid var(--accent);
+        transform: rotate(-45deg);
+        border-radius: 1px;
+      }
+
+      ol.steps { margin: 10px 0 0; padding: 0; list-style: none; counter-reset: step; }
+      ol.steps li {
+        counter-increment: step;
+        position: relative;
+        padding: 4px 0 4px 44px;
+        margin-bottom: 8px;
+      }
+      ol.steps li::before {
+        content: counter(step);
+        position: absolute; left: 0; top: 5px;
+        width: 30px; height: 30px;
+        display: grid; place-items: center;
+        border-radius: 50%;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        color: var(--accent);
+        font-size: 15px; font-weight: 900;
+      }
+
+      ul.plain { margin: 10px 0 0; padding-left: 22px; }
+      ul.plain li { margin-bottom: 6px; }
+      ul.plain li::marker { color: var(--accent); }
+
+      .example {
+        margin: 16px 0 4px;
+        background: var(--code-bg);
+        color: var(--code-ink);
+        border-radius: 14px;
+        padding: 18px 20px;
+        font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+        font-size: 15.5px;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+      }
+      .example .cap {
+        display: block;
+        font-family: "Noto Sans KR", sans-serif;
+        font-size: 13px; font-weight: 700;
+        letter-spacing: 0.04em;
+        color: var(--gold);
+        margin-bottom: 10px;
+      }
+
+      .callout {
+        margin-top: 16px;
+        background: var(--accent-soft);
+        border-radius: 14px;
+        padding: 18px 20px;
+      }
+      .callout p { margin: 0; }
+      .callout strong { color: var(--accent); }
+      @media (prefers-color-scheme: dark) { .callout strong { color: var(--gold); } }
+
+      .quote-btn {
+        display: inline-block;
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 1px 8px;
+        font-weight: 700;
+        font-size: 0.94em;
+        white-space: nowrap;
+      }
+
+      /* ── Footer / 만든이 ── */
+      footer {
+        margin-top: 48px;
+        padding-top: 24px;
+        border-top: 1px solid var(--line);
+        text-align: center;
+      }
+      footer .maker {
+        font-family: "Noto Serif KR", serif;
+        font-size: 18px; font-weight: 700;
+        margin: 0 0 4px;
+      }
+      footer p { color: var(--muted); font-size: 15px; margin: 0 0 16px; }
+      .contact-row {
+        display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      }
+      .contact-row a {
+        display: inline-flex; align-items: center; gap: 8px;
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        color: var(--ink);
+        font-weight: 700; font-size: 16px;
+        text-decoration: none;
+      }
+      .contact-row a svg { width: 18px; height: 18px; color: var(--accent); flex: none; }
+
+      .bottom-cta { margin-top: 36px; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="hero">
+        <div class="mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4.5-2.2-7-5.6-7-10V5.2C5 4 5.9 3.2 7 3.4c1.9.3 3.6 1.1 5 2.4 1.4-1.3 3.1-2.1 5-2.4 1.1-.2 2 .6 2 1.8V11c0 4.4-2.5 7.8-7 10Z"/><path d="M12 5.8V21"/></svg>
+        </div>
+        <h1>2027 기도카드</h1>
+        <p class="sub">특징과 사용법</p>
+        <p class="lead">교우들의 2027년 기도 제목을 스마트폰으로 보면서 기도할 수 있는 미니앱입니다. 목사님들께 무료로 나눠 드리는 앱으로, 설정에서 각자 교회 이름과 표어로 바꿔 쓰실 수 있습니다.</p>
+        <a class="cta" href="./index.html" target="_blank" rel="noopener">
+          2027 기도카드 열기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <p class="cta-note">위 버튼을 누르면 앱이 바로 열립니다.</p>
+      </header>
+
+      <section aria-labelledby="features-title">
+        <h2 id="features-title"><span class="no">01</span>특징</h2>
+        <ul class="features">
+          <li>카카오톡으로 받은 기도 제목 텍스트를 통째로 붙여넣으면 사람별 카드로 자동 정렬됩니다.</li>
+          <li>한 사람당 10가지 안팎의 기도 제목을 카드 한 장에 모아 볼 수 있습니다.</li>
+          <li>카드를 누르면 큰 글씨 기도 화면이 열려 한 분씩 집중해 기도할 수 있습니다.</li>
+          <li><span class="quote-btn">오늘 이분을 위해 기도했습니다</span>를 누르면 체크되고 자동으로 다음 분 카드로 넘어갑니다.</li>
+          <li>오늘 몇 분을 위해 기도했는지 진행률이 표시됩니다.</li>
+          <li>기도 제목과 사람은 언제든 추가·수정·삭제할 수 있습니다.</li>
+          <li>이름 검색과 이름순 정렬이 됩니다.</li>
+          <li>설정에서 교회 이름·연도·표어를 자기 교회 것으로 바꿀 수 있습니다.</li>
+          <li>새벽기도 뒤 어두운 곳에서는 설정의 ‘화면 고르기’에서 검은 바탕·흰 글씨 화면으로 바꿀 수 있고, 고른 화면은 저장됩니다.</li>
+          <li>설정에서 홈 화면 단축아이콘을 만들 수 있어 앱처럼 열 수 있습니다.</li>
+          <li>설정의 백업에서 파일로 내보내고 다시 가져올 수 있어 기기를 바꿔도 이어 쓸 수 있습니다.</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="howto-title">
+        <h2 id="howto-title"><span class="no">02</span>사용법</h2>
+
+        <h3><span class="step-no">0</span>처음 쓰실 때 (설정)</h3>
+        <ol class="steps">
+          <li>링크를 열어 앱을 실행합니다.</li>
+          <li>설정에서 교회 이름과 올해 표어를 자기 교회 것으로 바꿉니다.</li>
+          <li>설정의 ‘홈 화면에 아이콘 추가하기’로 단축아이콘을 만들면 앱처럼 열 수 있습니다. 버튼이 보이지 않으면 설정에 적힌 안드로이드 크롬·아이폰 사파리 순서를 따르세요.</li>
+          <li>화면은 설정 맨 위 ‘화면 고르기’에서 지금 화면과 검은 바탕·흰 글씨 중 고를 수 있습니다.</li>
+        </ol>
+
+        <h3><span class="step-no">1</span>기도 제목 넣기</h3>
+        <p>카카오톡으로 받은 기도 제목을 아래 형식으로 모아 ‘텍스트 붙여넣기’에 넣으세요.</p>
+        <div class="example"><span class="cap">입력 예시</span>홍길동 집사
+1. 가족 건강
+2. 자녀 진로
+3. ...
+
+김영희 권사
+1. ...
+2. ...</div>
+        <ul class="plain">
+          <li>빈 줄로 사람을 나눕니다.</li>
+          <li>사람 블록의 첫 줄이 이름입니다. (예: 홍길동, 홍길동 집사, [홍길동], 이름: 홍길동)</li>
+          <li>번호(1. 1) ① 등)와 기호(- • *)는 자동으로 지워집니다. 번호가 없어도 됩니다.</li>
+          <li>저장 전에 몇 명, 기도 제목 몇 개인지 미리 보여 줍니다.</li>
+          <li>같은 이름이 이미 있으면 기존 카드에 합칠지, 새로 바꿀지 고를 수 있습니다.</li>
+        </ul>
+
+        <h3><span class="step-no">2</span>기도하기</h3>
+        <ol class="steps">
+          <li>카드 목록에서 기도할 분을 누릅니다.</li>
+          <li>큰 글씨로 기도 제목을 읽으며 기도합니다.</li>
+          <li><span class="quote-btn">오늘 이분을 위해 기도했습니다</span>를 누르면 체크되고 다음 분으로 넘어갑니다.</li>
+          <li>마지막 분까지 기도하면 완료 안내가 뜹니다.</li>
+          <li>이전·다음 버튼으로 직접 넘길 수도 있습니다.</li>
+        </ol>
+
+        <h3><span class="step-no">3</span>추가·수정·삭제</h3>
+        <ul class="plain">
+          <li>사람 추가: 목록 화면에서 새 사람을 만듭니다.</li>
+          <li>이름 수정, 기도 제목 추가·수정·삭제, 순서 위/아래 이동이 됩니다.</li>
+          <li>사람 삭제는 확인 창을 거칩니다.</li>
+        </ul>
+
+        <h3><span class="step-no">4</span>보관</h3>
+        <div class="callout">
+          <p>기도 제목은 <strong>이 스마트폰에만 저장</strong>됩니다. 기기를 바꾸거나 앱 기록이 지워지면 기도 제목도 사라질 수 있으니, 가끔 설정의 백업에서 파일로 내보내 보관해 주세요. 새 기기에서는 그 파일을 가져오기로 불러오면 그대로 이어 쓸 수 있습니다.</p>
+        </div>
+      </section>
+
+      <div class="bottom-cta">
+        <a class="cta" href="./index.html" target="_blank" rel="noopener">
+          2027 기도카드 열기
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+
+      <footer>
+        <p class="maker">만든이: 인평성결교회 채수호 목사</p>
+        <p>문의 사항이 있으시면 아래 연락처로 연락해 주세요.</p>
+        <div class="contact-row">
+          <a href="tel:010-9087-9757">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.13.96.36 1.9.7 2.8a2 2 0 0 1-.45 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.25a2 2 0 0 1 2.1-.45c.9.34 1.84.57 2.8.7A2 2 0 0 1 22 16.9Z"/></svg>
+            010-9087-9757
+          </a>
+          <a href="mailto:kehc@naver.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+            kehc@naver.com
+          </a>
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
